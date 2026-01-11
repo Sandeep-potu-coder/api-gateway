@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+#security:
+#  jwt:
+#    secret: "u8f9K3pL9sD1q7X2m4B8c9E2r6T5w1Y0z3H7k2L9p4Q6v8N1s3R5t7W9y2U4a6"
+spring:
+  application:
+    name: API-GATEWAY
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+      routes:
+        - id: product-service
+          uri: lb://PRODUCT-SERVICE
+          predicates:
+            - Path=/products/**
+        - id: order-service
+          uri: lb://ORDER-SERVICE
+          predicates:
+            - Path=/orders/**
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/**
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials			
